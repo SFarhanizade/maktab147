@@ -1,0 +1,23 @@
+package ir.maktabsharif.sample.operators.factory.impl;
+
+import ir.maktabsharif.sample.operators.impl.MultiplyOperator;
+import ir.maktabsharif.sample.operators.Operator;
+import ir.maktabsharif.sample.operators.factory.OperationFactory;
+import ir.maktabsharif.sample.operators.operands.impl.MultiplyOperand;
+import ir.maktabsharif.sample.operators.operands.Operand;
+
+import java.util.Map;
+
+public class MultiplyOperationFactory implements OperationFactory {
+    @Override
+    public Operand createOperand(Map<String, String> params) {
+        var a = Integer.parseInt(params.get("a"));
+        var b = Integer.parseInt(params.get("b"));
+        return new MultiplyOperand(a, b);
+    }
+
+    @Override
+    public Operator createOperator() {
+        return new MultiplyOperator();
+    }
+}
